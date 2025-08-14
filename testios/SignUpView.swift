@@ -7,12 +7,12 @@
 
 import UIKit
 
-class SignUpView: UIView {
+final class SignUpView: UIView {
 
     private lazy var signUpButton: UIButton = {
         
         var config = UIButton.Configuration.filled()
-        config.title = "Зарегистрироваться"
+        config.title = String(localized: "Sign Up")
         config.buttonSize = .large
         config.cornerStyle = .medium
         config.baseForegroundColor = .white
@@ -28,7 +28,7 @@ class SignUpView: UIView {
     private lazy var titleLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Регистрация"
+        lbl.text = String(localized: "Registration")
         lbl.font = .systemFont(ofSize: 24, weight: .bold)
         return lbl
     }()
@@ -37,7 +37,7 @@ class SignUpView: UIView {
     private lazy var firstNameLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Имя"
+        lbl.text = String(localized: "First Name")
         lbl.font = .systemFont(ofSize: 15, weight: .bold)
         return lbl
     }()
@@ -47,7 +47,7 @@ class SignUpView: UIView {
         let fld = UITextField()
         fld.translatesAutoresizingMaskIntoConstraints = false
         fld.borderStyle = .roundedRect
-        fld.placeholder = "Введите имя"
+        fld.placeholder = String(localized: "Enter First Name")
         fld.textContentType = .name
         fld.delegate = self
         return fld
@@ -56,7 +56,7 @@ class SignUpView: UIView {
     private lazy var lastNameLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Фамилия"
+        lbl.text = String(localized: "Last Name")
         lbl.font = .systemFont(ofSize: 15, weight: .bold)
         return lbl
     }()
@@ -65,7 +65,7 @@ class SignUpView: UIView {
         let fld = UITextField()
         fld.translatesAutoresizingMaskIntoConstraints = false
         fld.borderStyle = .roundedRect
-        fld.placeholder = "Введите фамилию"
+        fld.placeholder = String(localized: "Enter Last Name")
         fld.textContentType = .givenName
         fld.delegate = self
         return fld
@@ -74,7 +74,7 @@ class SignUpView: UIView {
     private lazy var birthDateLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Дата Рождения"
+        lbl.text = String(localized: "Birth Date")
         lbl.font = .systemFont(ofSize: 15, weight: .bold)
         return lbl
     }()
@@ -96,7 +96,7 @@ class SignUpView: UIView {
     private lazy var passwordLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Пароль"
+        lbl.text = String(localized: "Password")
         lbl.font = .systemFont(ofSize: 15, weight: .bold)
         return lbl
     }()
@@ -105,7 +105,7 @@ class SignUpView: UIView {
         let fld = UITextField()
         fld.translatesAutoresizingMaskIntoConstraints = false
         fld.borderStyle = .roundedRect
-        fld.placeholder = "Введите пароль"
+        fld.placeholder = String(localized: "Enter Password")
         fld.delegate = self
         fld.autocorrectionType = .no
         return fld
@@ -114,7 +114,7 @@ class SignUpView: UIView {
     private lazy var confirmPasswordLbl: UILabel = {
         let lbl = UILabel()
         lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = "Подтвердите Пароль"
+        lbl.text = String(localized: "Confirm Password")
         lbl.font = .systemFont(ofSize: 15, weight: .bold)
         return lbl
     }()
@@ -123,7 +123,7 @@ class SignUpView: UIView {
         let fld = UITextField()
         fld.translatesAutoresizingMaskIntoConstraints = false
         fld.borderStyle = .roundedRect
-        fld.placeholder = "Подтвердите пароль"
+        fld.placeholder = String(localized: "Confirm Password")
         fld.autocorrectionType = .no
         return fld
     }()

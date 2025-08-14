@@ -7,7 +7,7 @@
 
 import Foundation
 
-class ProductsViewModel {
+final class ProductsViewModel {
     
     private(set) var products: [ProductResponse] = []
     

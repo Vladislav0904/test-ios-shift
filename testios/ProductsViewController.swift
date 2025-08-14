@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ProductsViewController: UIViewController {
+final class ProductsViewController: UIViewController {
     
     private let vm = ProductsViewModel()
     
@@ -67,12 +67,12 @@ private extension ProductsViewController {
     
     func sayHello(){
         let firstName = UserDefaults.standard.string(forKey: "firstName")!
-        self.showAlert(title: "Приветствие", message: "Приветствую, " + firstName)
+        self.showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + firstName)
     }
     
     private func showAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
         self.present(alert, animated: true)
     }
     

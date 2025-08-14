@@ -7,11 +7,11 @@
 
 import UIKit
 
-class ProductsView: UIView {
+final class ProductsView: UIView {
     private lazy var helloButton: UIButton = {
         
         var config = UIButton.Configuration.filled()
-        config.title = "Приветствие"
+        config.title = String(localized: "Greetings")
         config.buttonSize = .large
         config.cornerStyle = .medium
         config.baseForegroundColor = .white
