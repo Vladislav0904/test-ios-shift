@@ -7,6 +7,11 @@
 
 import UIKit
 
+
+enum Constants {
+     static let defaultSpace: CGFloat = 8
+}
+
 final class ProductsView: UIView {
     private lazy var helloButton: UIButton = {
         
@@ -34,14 +39,14 @@ final class ProductsView: UIView {
     public lazy var productsTableView: UITableView = {
         let vw = UITableView()
         vw.translatesAutoresizingMaskIntoConstraints = false
-        vw.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         vw.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         return vw
     }()
     
-    private var action: () -> ()
+    typealias ButtonClickAction = () -> ()
+    private var action: ButtonClickAction
     
-    init(action: @escaping () -> ()) {
+    init(action: @escaping ButtonClickAction) {
         self.action = action
         super.init(frame: .zero)
         setup()
@@ -66,10 +71,10 @@ private extension ProductsView {
         productStackView.addArrangedSubview(productsTableView)
         
         NSLayoutConstraint.activate([
-            productStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: 8),
-            productStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -8),
-            productStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 8),
-            productStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -8),
-            ])
+            productStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: Constants.defaultSpace),
+            productStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -Constants.defaultSpace),
+            productStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: Constants.defaultSpace),
+            productStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -Constants.defaultSpace),
+        ])
     }
 }
