@@ -18,122 +18,122 @@ final class SignUpView: UIView {
         config.baseForegroundColor = .white
         config.baseBackgroundColor = .systemGreen
         
-        let btn = UIButton(configuration: config)
-        btn.translatesAutoresizingMaskIntoConstraints = false
-        btn.isEnabled = false
-        btn.addTarget(self, action: #selector(didTapSignIn), for: .touchUpInside)
-        return btn
+        let button = UIButton(configuration: config)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.isEnabled = false
+        button.addTarget(self, action: #selector(didTapSignIn), for: .touchUpInside)
+        return button
     }()
     
-    private lazy var titleLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "Registration")
-        lbl.font = .systemFont(ofSize: 24, weight: .bold)
-        return lbl
-    }()
-    
-    
-    private lazy var firstNameLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "First Name")
-        lbl.font = .systemFont(ofSize: 15, weight: .bold)
-        return lbl
+    private lazy var titleLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "Registration")
+        label.font = .systemFont(ofSize: 24, weight: .bold)
+        return label
     }()
     
     
-    public lazy var firstNameFld: UITextField = {
-        let fld = UITextField()
-        fld.translatesAutoresizingMaskIntoConstraints = false
-        fld.borderStyle = .roundedRect
-        fld.placeholder = String(localized: "Enter First Name")
-        fld.textContentType = .name
-        fld.delegate = self
-        return fld
+    private lazy var firstNameLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "First Name")
+        label.font = .systemFont(ofSize: 15, weight: .bold)
+        return label
     }()
     
-    private lazy var lastNameLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "Last Name")
-        lbl.font = .systemFont(ofSize: 15, weight: .bold)
-        return lbl
+    
+    public lazy var firstNameField: UITextField = {
+        let field = UITextField()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.borderStyle = .roundedRect
+        field.placeholder = String(localized: "Enter First Name")
+        field.textContentType = .name
+        field.delegate = self
+        return field
     }()
     
-    public lazy var lastNameFld: UITextField = {
-        let fld = UITextField()
-        fld.translatesAutoresizingMaskIntoConstraints = false
-        fld.borderStyle = .roundedRect
-        fld.placeholder = String(localized: "Enter Last Name")
-        fld.textContentType = .givenName
-        fld.delegate = self
-        return fld
+    private lazy var lastNameLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "Last Name")
+        label.font = .systemFont(ofSize: 15, weight: .bold)
+        return label
     }()
     
-    private lazy var birthDateLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "Birth Date")
-        lbl.font = .systemFont(ofSize: 15, weight: .bold)
-        return lbl
+    public lazy var lastNameField: UITextField = {
+        let field = UITextField()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.borderStyle = .roundedRect
+        field.placeholder = String(localized: "Enter Last Name")
+        field.textContentType = .givenName
+        field.delegate = self
+        return field
     }()
     
-    public lazy var birthDateFld: UIDatePicker = {
-        let fld = UIDatePicker()
-        fld.translatesAutoresizingMaskIntoConstraints = false
-        fld.datePickerMode = .date
-        fld.contentHorizontalAlignment = .left
+    private lazy var birthDateLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "Birth Date")
+        label.font = .systemFont(ofSize: 15, weight: .bold)
+        return label
+    }()
+    
+    public lazy var birthDateField: UIDatePicker = {
+        let field = UIDatePicker()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.datePickerMode = .date
+        field.contentHorizontalAlignment = .left
         let calendar = Calendar.current
         let now = Date()
         let minDate = calendar.date(byAdding: .year, value: -100, to: now)
         let maxDate = calendar.date(byAdding: .year, value: -18, to: now)
-        fld.minimumDate = minDate
-        fld.maximumDate = maxDate
-        return fld
+        field.minimumDate = minDate
+        field.maximumDate = maxDate
+        return field
     }()
     
-    private lazy var passwordLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "Password")
-        lbl.font = .systemFont(ofSize: 15, weight: .bold)
-        return lbl
+    private lazy var passwordLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "Password")
+        label.font = .systemFont(ofSize: 15, weight: .bold)
+        return label
     }()
     
-    public lazy var passwordFld: UITextField = {
-        let fld = UITextField()
-        fld.translatesAutoresizingMaskIntoConstraints = false
-        fld.borderStyle = .roundedRect
-        fld.placeholder = String(localized: "Enter Password")
-        fld.delegate = self
-        fld.autocorrectionType = .no
-        return fld
+    public lazy var passwordField: UITextField = {
+        let field = UITextField()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.borderStyle = .roundedRect
+        field.placeholder = String(localized: "Enter Password")
+        field.delegate = self
+        field.autocorrectionType = .no
+        return field
     }()
     
-    private lazy var confirmPasswordLbl: UILabel = {
-        let lbl = UILabel()
-        lbl.translatesAutoresizingMaskIntoConstraints = false
-        lbl.text = String(localized: "Confirm Password")
-        lbl.font = .systemFont(ofSize: 15, weight: .bold)
-        return lbl
+    private lazy var confirmPasswordLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = String(localized: "Confirm Password")
+        label.font = .systemFont(ofSize: 15, weight: .bold)
+        return label
     }()
     
-    public lazy var confirmPasswordFld: UITextField = {
-        let fld = UITextField()
-        fld.translatesAutoresizingMaskIntoConstraints = false
-        fld.borderStyle = .roundedRect
-        fld.placeholder = String(localized: "Confirm Password")
-        fld.autocorrectionType = .no
-        return fld
+    public lazy var confirmPasswordField: UITextField = {
+        let field = UITextField()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.borderStyle = .roundedRect
+        field.placeholder = String(localized: "Confirm Password")
+        field.autocorrectionType = .no
+        return field
     }()
     
     private lazy var signUpStackView: UIStackView = {
-        let vw = UIStackView()
-        vw.axis = .vertical
-        vw.spacing = 8
-        vw.translatesAutoresizingMaskIntoConstraints = false
-        return vw
+        let view = UIStackView()
+        view.axis = .vertical
+        view.spacing = 8
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
     }()
 
     private var action: () -> ()
@@ -167,26 +167,16 @@ private extension SignUpView {
         self.translatesAutoresizingMaskIntoConstraints = false
 
         self.addSubview(signUpStackView)
-        signUpStackView.addArrangedSubview(titleLbl)
-        signUpStackView.addArrangedSubview(firstNameLbl)
-        signUpStackView.addArrangedSubview(firstNameFld)
-        signUpStackView.addArrangedSubview(lastNameLbl)
-        signUpStackView.addArrangedSubview(lastNameFld)
-        signUpStackView.addArrangedSubview(birthDateLbl)
-        signUpStackView.addArrangedSubview(birthDateFld)
-        signUpStackView.addArrangedSubview(passwordLbl)
-        signUpStackView.addArrangedSubview(passwordFld)
-        signUpStackView.addArrangedSubview(confirmPasswordLbl)
-        signUpStackView.addArrangedSubview(confirmPasswordFld)
+        signUpStackView.addArrangedSubview(titleLabel)
         signUpStackView.addArrangedSubview(signUpButton)
-        
+        [titleLabel,  firstNameLabel, lastNameLabel, lastNameField, birthDateLabel, birthDateField, passwordLabel, passwordField, confirmPasswordLabel, confirmPasswordField].forEach(signUpStackView.addArrangedSubview)
         
         NSLayoutConstraint.activate([
             signUpStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: 8),
             signUpStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -8),
             signUpStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 8),
             signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -8),
-            ])
+        ])
     }
     
     
@@ -199,32 +189,32 @@ extension SignUpView: UITextFieldDelegate {
         let updatedText = currentText.replacingCharacters(in: textRange, with: string)
         
         let allFieldsFilled =
-            !(firstNameFld.text ?? "").isEmpty &&
-            !(lastNameFld.text ?? "").isEmpty &&
-            !(confirmPasswordFld.text ?? "").isEmpty &&
-            !(passwordFld.text ?? "").isEmpty
+            !(firstNameField.text ?? "").isEmpty &&
+            !(lastNameField.text ?? "").isEmpty &&
+            !(confirmPasswordField.text ?? "").isEmpty &&
+            !(passwordField.text ?? "").isEmpty
 
         var fieldsFilledNow = allFieldsFilled
         switch textField {
-        case firstNameFld:
+        case firstNameField:
             fieldsFilledNow = !updatedText.isEmpty &&
-                              !(lastNameFld.text ?? "").isEmpty &&
-                              !(confirmPasswordFld.text ?? "").isEmpty &&
-                              !(passwordFld.text ?? "").isEmpty
-        case lastNameFld:
-            fieldsFilledNow = !(firstNameFld.text ?? "").isEmpty &&
+                              !(lastNameField.text ?? "").isEmpty &&
+                              !(confirmPasswordField.text ?? "").isEmpty &&
+                              !(passwordField.text ?? "").isEmpty
+        case lastNameField:
+            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
                               !updatedText.isEmpty &&
-                              !(confirmPasswordFld.text ?? "").isEmpty &&
-                              !(passwordFld.text ?? "").isEmpty
-        case confirmPasswordFld:
-            fieldsFilledNow = !(firstNameFld.text ?? "").isEmpty &&
-                              !(lastNameFld.text ?? "").isEmpty &&
+                              !(confirmPasswordField.text ?? "").isEmpty &&
+                              !(passwordField.text ?? "").isEmpty
+        case confirmPasswordField:
+            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
+                              !(lastNameField.text ?? "").isEmpty &&
                               !updatedText.isEmpty &&
-                              !(passwordFld.text ?? "").isEmpty
-        case passwordFld:
-            fieldsFilledNow = !(firstNameFld.text ?? "").isEmpty &&
-                              !(lastNameFld.text ?? "").isEmpty &&
-                              !(confirmPasswordFld.text ?? "").isEmpty &&
+                              !(passwordField.text ?? "").isEmpty
+        case passwordField:
+            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
+                              !(lastNameField.text ?? "").isEmpty &&
+                              !(confirmPasswordField.text ?? "").isEmpty &&
                               !updatedText.isEmpty
         default:
             break

@@ -19,13 +19,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         self.window = UIWindow(windowScene: windowScene)
         let firstName = UserDefaults.standard.string(forKey: "firstName")
-        let vc: UIViewController
+        let UIViewController: UIViewController
         if firstName != nil {
-            vc = ProductsViewController()
+            UIViewController = ProductsViewController()
         } else {
-            vc = SignUpViewController()
+            UIViewController = SignUpViewController()
         }
-        let nav = UINavigationController(rootViewController: vc)
+        let nav = UINavigationController(rootViewController: UIViewController)
         self.window?.rootViewController = nav
         window?.makeKeyAndVisible()
     }

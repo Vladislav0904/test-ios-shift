@@ -6,7 +6,7 @@
 //
 
 
-struct ProductResponse: Codable {
+struct ProductResponse: Decodable {
     let title: String
     let price: Double
 }

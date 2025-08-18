@@ -19,7 +19,6 @@ final class SignUpViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
         setup()
     }
 
@@ -39,24 +38,23 @@ private extension SignUpViewController {
     }
     
     func signUp() {
-        print("button pressed")
-        if !((signUpView.firstNameFld.text ?? "").isRussianLetters)  {
+        if !((signUpView.firstNameField.text ?? "").isRussianLetters)  {
             showAlert(title: "Ошибка", message: "Неправильное имя, используйте русские символы")
             return
         }
-        if !((signUpView.lastNameFld.text ?? "").isRussianLetters)  {
+        if !((signUpView.lastNameField.text ?? "").isRussianLetters)  {
             showAlert(title: "Ошибка", message: "Неправильная фамилия, используйте русские символы")
             return
         }
-        if !((signUpView.passwordFld.text ?? "").isValidPassword)  {
+        if !((signUpView.passwordField.text ?? "").isValidPassword)  {
             showAlert(title: "Ошибка", message: "Недопустимый пароль, минимум 8 символов, хотя бы одна буква и цифра")
             return
         }
-        if (signUpView.passwordFld.text ?? "") != (signUpView.confirmPasswordFld.text ?? "")  {
+        if (signUpView.passwordField.text ?? "") != (signUpView.confirmPasswordField.text ?? "")  {
             showAlert(title: "Ошибка", message: "Пароли не совпадают")
             return
         }
-        UserDefaults.standard.set(signUpView.firstNameFld.text, forKey: "firstName")
+        UserDefaults.standard.set(signUpView.firstNameField.text, forKey: "firstName")
         let vc = ProductsViewController()
         vc.modalPresentationStyle = .fullScreen
         self.present(vc, animated: true)

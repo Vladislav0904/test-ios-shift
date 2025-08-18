@@ -9,7 +9,7 @@ import UIKit
 
 final class ProductsViewController: UIViewController {
     
-    private let vm = ProductsViewModel()
+    private let viewModel = ProductsViewModel()
     
     private lazy var productsView: ProductsView = {
         let view = ProductsView { [weak self] in
@@ -20,30 +20,27 @@ final class ProductsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
         setup()
     }
     
     private func fetchProducts() {
-            vm.getProducts { [weak self] in
+        viewModel.getProducts { [weak self] in
                 DispatchQueue.main.async {
                     self?.productsView.productsTableView.reloadData()
                 }
-            }
         }
-
-    
+    }
 }
 
 extension ProductsViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return vm.products.count
+        viewModel.products.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
-        let product = vm.products[indexPath.row]
+        let product = viewModel.products[indexPath.row]
         cell.textLabel?.text = "\(product.title) — $\(product.price)"
         cell.textLabel?.numberOfLines = 0
         return cell
@@ -53,8 +50,8 @@ extension ProductsViewController: UITableViewDataSource {
 private extension ProductsViewController {
     
     func setup() {
-        self.view.backgroundColor = .systemBackground
-        self.view.addSubview(productsView)
+        view.backgroundColor = .systemBackground
+        view.addSubview(productsView)
         NSLayoutConstraint.activate([
             productsView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
             productsView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
@@ -67,7 +64,7 @@ private extension ProductsViewController {
     
     func sayHello(){
         let firstName = UserDefaults.standard.string(forKey: "firstName")!
-        self.showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + firstName)
+        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + firstName)
     }
     
     private func showAlert(title: String, message: String) {
