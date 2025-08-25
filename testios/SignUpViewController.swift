@@ -1,5 +1,5 @@
 //
-//  ViewController.swift
+//  SignUpViewController.swift
 //  testios
 //
 //  Created by Vladislav on 05.08.2025.
@@ -7,8 +7,9 @@
 
 import UIKit
 
-final class SignUpViewController: UIViewController {
+final class SignUpViewController: UIViewController, SignUpScreen {
 
+    weak var coordinator: SignUpCoordinator?
 
     private lazy var signUpView: SignUpView = {
         let view = SignUpView { [weak self] in
@@ -21,8 +22,6 @@ final class SignUpViewController: UIViewController {
         super.viewDidLoad()
         setup()
     }
-
-
 }
 
 private extension SignUpViewController {
@@ -54,11 +53,8 @@ private extension SignUpViewController {
             showAlert(title: "Ошибка", message: "Пароли не совпадают")
             return
         }
-        UserDefaults.standard.set(signUpView.firstNameField.text, forKey: "firstName")
-        let vc = ProductsViewController()
-        vc.modalPresentationStyle = .fullScreen
-        self.present(vc, animated: true)
-        
+        setFirstName(name: signUpView.firstNameField.text!)
+        coordinator?.didFinishSignUp()
     }
     
     private func showAlert(title: String, message: String) {
@@ -66,7 +62,6 @@ private extension SignUpViewController {
         alert.addAction(UIAlertAction(title: "OK", style: .default))
         self.present(alert, animated: true)
     }
-    
 }
 
 extension String {

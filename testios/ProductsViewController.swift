@@ -7,8 +7,9 @@
 
 import UIKit
 
-final class ProductsViewController: UIViewController {
+final class ProductsViewController: UIViewController, ProductsScreen {
     
+    weak var coordinator: ProductsCoordinator?
     private let viewModel = ProductsViewModel()
     
     private lazy var productsView: ProductsView = {
@@ -63,8 +64,7 @@ private extension ProductsViewController {
     }
     
     func sayHello(){
-        let firstName = UserDefaults.standard.string(forKey: "firstName")!
-        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + firstName)
+        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + getFirstName())
     }
     
     private func showAlert(title: String, message: String) {
