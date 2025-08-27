@@ -53,6 +53,14 @@ final class SignUpView: UIView {
         return field
     }()
     
+    public lazy var firstNameErrorLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .red
+        label.font = UIFont.systemFont(ofSize: 12)
+        label.isHidden = true
+        return label
+    }()
+    
     private lazy var lastNameLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -69,6 +77,14 @@ final class SignUpView: UIView {
         field.textContentType = .givenName
         field.delegate = self
         return field
+    }()
+    
+    public lazy var lastNameErrorLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .red
+        label.font = UIFont.systemFont(ofSize: 12)
+        label.isHidden = true
+        return label
     }()
     
     private lazy var birthDateLabel: UILabel = {
@@ -111,6 +127,17 @@ final class SignUpView: UIView {
         return field
     }()
     
+    public lazy var passwordErrorLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .red
+        label.font = UIFont.systemFont(ofSize: 12)
+        label.isHidden = true
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.5
+        label.numberOfLines = 0
+        return label
+    }()
+    
     private lazy var confirmPasswordLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -126,6 +153,14 @@ final class SignUpView: UIView {
         field.placeholder = String(localized: "Confirm Password")
         field.autocorrectionType = .no
         return field
+    }()
+    
+    public lazy var confirmPasswordErrorLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .red
+        label.font = UIFont.systemFont(ofSize: 12)
+        label.isHidden = true
+        return label
     }()
     
     private lazy var signUpStackView: UIStackView = {
@@ -168,8 +203,7 @@ private extension SignUpView {
 
         self.addSubview(signUpStackView)
         signUpStackView.addArrangedSubview(titleLabel)
-        signUpStackView.addArrangedSubview(signUpButton)
-        [titleLabel,  firstNameLabel, lastNameLabel, lastNameField, birthDateLabel, birthDateField, passwordLabel, passwordField, confirmPasswordLabel, confirmPasswordField].forEach(signUpStackView.addArrangedSubview)
+        [titleLabel,  firstNameLabel, firstNameField, firstNameErrorLabel, lastNameLabel, lastNameField, lastNameErrorLabel, birthDateLabel, birthDateField, passwordLabel, passwordField, passwordErrorLabel, confirmPasswordLabel, confirmPasswordField, confirmPasswordErrorLabel, signUpButton].forEach(signUpStackView.addArrangedSubview)
         
         NSLayoutConstraint.activate([
             signUpStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: 8),
@@ -183,47 +217,12 @@ private extension SignUpView {
 }
 
 extension SignUpView: UITextFieldDelegate {
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currentText = textField.text ?? ""
-        guard let textRange = Range(range, in: currentText) else { return true }
-        let updatedText = currentText.replacingCharacters(in: textRange, with: string)
-        
-        let allFieldsFilled =
-            !(firstNameField.text ?? "").isEmpty &&
-            !(lastNameField.text ?? "").isEmpty &&
-            !(confirmPasswordField.text ?? "").isEmpty &&
-            !(passwordField.text ?? "").isEmpty
-
-        var fieldsFilledNow = allFieldsFilled
-        switch textField {
-        case firstNameField:
-            fieldsFilledNow = !updatedText.isEmpty &&
-                              !(lastNameField.text ?? "").isEmpty &&
-                              !(confirmPasswordField.text ?? "").isEmpty &&
-                              !(passwordField.text ?? "").isEmpty
-        case lastNameField:
-            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
-                              !updatedText.isEmpty &&
-                              !(confirmPasswordField.text ?? "").isEmpty &&
-                              !(passwordField.text ?? "").isEmpty
-        case confirmPasswordField:
-            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
-                              !(lastNameField.text ?? "").isEmpty &&
-                              !updatedText.isEmpty &&
-                              !(passwordField.text ?? "").isEmpty
-        case passwordField:
-            fieldsFilledNow = !(firstNameField.text ?? "").isEmpty &&
-                              !(lastNameField.text ?? "").isEmpty &&
-                              !(confirmPasswordField.text ?? "").isEmpty &&
-                              !updatedText.isEmpty
-        default:
-            break
-        }
-        signUpButton.isEnabled = fieldsFilledNow
-        return true;
-    }
     
     @objc func didTapSignIn(sender: UIButton) {
         action()
+    }
+    
+    func updateSignUpButtonState(isEnabled: Bool) {
+        signUpButton.isEnabled = isEnabled
     }
 }

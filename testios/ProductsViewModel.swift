@@ -20,7 +20,6 @@ final class ProductsViewModel {
             case .failure(let error):
                 print("Error fetching products: \(error)")
                 DispatchQueue.main.async {
-                    // Обработка ошибки, например, показать алерт
                     completion()
                 }
             }

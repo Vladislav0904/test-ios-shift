@@ -21,7 +21,67 @@ final class SignUpViewController: UIViewController, SignUpScreen {
     override func viewDidLoad() {
         super.viewDidLoad()
         setup()
+        setupTextFieldDelegates()
     }
+    
+    private func setupTextFieldDelegates() {
+        signUpView.firstNameField.delegate = self
+        signUpView.lastNameField.delegate = self
+        signUpView.passwordField.delegate = self
+        signUpView.confirmPasswordField.delegate = self
+    }
+    
+    private func validateFields() {
+        let firstName = signUpView.firstNameField.text ?? ""
+        let lastName = signUpView.lastNameField.text ?? ""
+        let password = signUpView.passwordField.text ?? ""
+        let confirmPassword = signUpView.confirmPasswordField.text ?? ""
+        
+        var isValid = true
+        
+        if firstName.isEmpty {
+            isValid = false
+        } else if !Validator.isRussianLetters(firstName) {
+            signUpView.firstNameErrorLabel.text = String(localized: "First Name Error")
+            signUpView.firstNameErrorLabel.isHidden = false
+            isValid = false
+        } else {
+            signUpView.firstNameErrorLabel.isHidden = true
+        }
+        
+        if lastName.isEmpty {
+            isValid = false
+        } else if !Validator.isRussianLetters(lastName) {
+            signUpView.lastNameErrorLabel.text = String(localized: "Last Name Error")
+            signUpView.lastNameErrorLabel.isHidden = false
+            isValid = false
+        } else {
+            signUpView.lastNameErrorLabel.isHidden = true
+        }
+        
+        if password.isEmpty {
+            isValid = false
+        } else if !Validator.isValidPassword(password) {
+            signUpView.passwordErrorLabel.text = String(localized: "Password Error")
+            signUpView.passwordErrorLabel.isHidden = false
+            isValid = false
+        } else {
+            signUpView.passwordErrorLabel.isHidden = true
+        }
+        
+        if confirmPassword.isEmpty {
+            isValid = false
+        } else if password != confirmPassword {
+            signUpView.confirmPasswordErrorLabel.text = String(localized: "Confirm Password Error")
+            signUpView.confirmPasswordErrorLabel.isHidden = false
+            isValid = false
+        } else {
+            signUpView.confirmPasswordErrorLabel.isHidden = true
+        }
+        
+        signUpView.updateSignUpButtonState(isEnabled: isValid)
+    }
+
 }
 
 private extension SignUpViewController {
@@ -37,41 +97,21 @@ private extension SignUpViewController {
     }
     
     func signUp() {
-        if !((signUpView.firstNameField.text ?? "").isRussianLetters)  {
-            showAlert(title: "Ошибка", message: "Неправильное имя, используйте русские символы")
-            return
-        }
-        if !((signUpView.lastNameField.text ?? "").isRussianLetters)  {
-            showAlert(title: "Ошибка", message: "Неправильная фамилия, используйте русские символы")
-            return
-        }
-        if !((signUpView.passwordField.text ?? "").isValidPassword)  {
-            showAlert(title: "Ошибка", message: "Недопустимый пароль, минимум 8 символов, хотя бы одна буква и цифра")
-            return
-        }
-        if (signUpView.passwordField.text ?? "") != (signUpView.confirmPasswordField.text ?? "")  {
-            showAlert(title: "Ошибка", message: "Пароли не совпадают")
-            return
-        }
         setFirstName(name: signUpView.firstNameField.text!)
         coordinator?.didFinishSignUp()
     }
-    
-    private func showAlert(title: String, message: String) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        self.present(alert, animated: true)
-    }
 }
 
-extension String {
-    var isRussianLetters: Bool {
-        let lettersCharacters = CharacterSet(charactersIn: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя")
-        return CharacterSet(charactersIn: self).isSubset(of: lettersCharacters)
-    }
-    
-    var isValidPassword: Bool {
-        let regex = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$"
-        return NSPredicate(format: "SELF MATCHES %@", regex).evaluate(with: self)
+
+extension SignUpViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange,
+        replacementString string: String
+    ) -> Bool {
+        let currentText = textField.text ?? ""
+        guard let stringRange = Range(range, in: currentText) else { return false }
+        let updatedText = currentText.replacingCharacters(in: stringRange, with: string)
+        textField.text = updatedText
+        validateFields()
+        return false
     }
 }
