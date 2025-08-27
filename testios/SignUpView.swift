@@ -10,21 +10,21 @@ import UIKit
 final class SignUpView: UIView {
 
     private lazy var signUpButton: UIButton = {
-        
+
         var config = UIButton.Configuration.filled()
         config.title = String(localized: "Sign Up")
         config.buttonSize = .large
         config.cornerStyle = .medium
         config.baseForegroundColor = .white
         config.baseBackgroundColor = .systemGreen
-        
+
         let button = UIButton(configuration: config)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.isEnabled = false
         button.addTarget(self, action: #selector(didTapSignIn), for: .touchUpInside)
         return button
     }()
-    
+
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -32,8 +32,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 24, weight: .bold)
         return label
     }()
-    
-    
+
     private lazy var firstNameLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -41,8 +40,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 15, weight: .bold)
         return label
     }()
-    
-    
+
     public lazy var firstNameField: UITextField = {
         let field = UITextField()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -52,7 +50,7 @@ final class SignUpView: UIView {
         field.delegate = self
         return field
     }()
-    
+
     public lazy var firstNameErrorLabel: UILabel = {
         let label = UILabel()
         label.textColor = .red
@@ -60,7 +58,7 @@ final class SignUpView: UIView {
         label.isHidden = true
         return label
     }()
-    
+
     private lazy var lastNameLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -68,7 +66,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 15, weight: .bold)
         return label
     }()
-    
+
     public lazy var lastNameField: UITextField = {
         let field = UITextField()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -78,7 +76,7 @@ final class SignUpView: UIView {
         field.delegate = self
         return field
     }()
-    
+
     public lazy var lastNameErrorLabel: UILabel = {
         let label = UILabel()
         label.textColor = .red
@@ -86,7 +84,7 @@ final class SignUpView: UIView {
         label.isHidden = true
         return label
     }()
-    
+
     private lazy var birthDateLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -94,7 +92,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 15, weight: .bold)
         return label
     }()
-    
+
     public lazy var birthDateField: UIDatePicker = {
         let field = UIDatePicker()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -108,7 +106,7 @@ final class SignUpView: UIView {
         field.maximumDate = maxDate
         return field
     }()
-    
+
     private lazy var passwordLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -116,7 +114,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 15, weight: .bold)
         return label
     }()
-    
+
     public lazy var passwordField: UITextField = {
         let field = UITextField()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -126,7 +124,7 @@ final class SignUpView: UIView {
         field.autocorrectionType = .no
         return field
     }()
-    
+
     public lazy var passwordErrorLabel: UILabel = {
         let label = UILabel()
         label.textColor = .red
@@ -137,7 +135,7 @@ final class SignUpView: UIView {
         label.numberOfLines = 0
         return label
     }()
-    
+
     private lazy var confirmPasswordLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -145,7 +143,7 @@ final class SignUpView: UIView {
         label.font = .systemFont(ofSize: 15, weight: .bold)
         return label
     }()
-    
+
     public lazy var confirmPasswordField: UITextField = {
         let field = UITextField()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -154,7 +152,7 @@ final class SignUpView: UIView {
         field.autocorrectionType = .no
         return field
     }()
-    
+
     public lazy var confirmPasswordErrorLabel: UILabel = {
         let label = UILabel()
         label.textColor = .red
@@ -162,7 +160,7 @@ final class SignUpView: UIView {
         label.isHidden = true
         return label
     }()
-    
+
     private lazy var signUpStackView: UIStackView = {
         let view = UIStackView()
         view.axis = .vertical
@@ -171,29 +169,27 @@ final class SignUpView: UIView {
         return view
     }()
 
-    private var action: () -> ()
-    
-    init(action: @escaping () -> ()) {
+    private var action: () -> Void
+
+    init(action: @escaping () -> Void) {
         self.action = action
         super.init(frame: .zero)
         setup()
     }
-    
-    
+
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
+
     /*
-    // Only override draw() if you perform custom drawing.
-    // An empty implementation adversely affects performance during animation.
-    override func draw(_ rect: CGRect) {
-        // Drawing code
-    }
-    */
+     // Only override draw() if you perform custom drawing.
+     // An empty implementation adversely affects performance during animation.
+     override func draw(_ rect: CGRect) {
+     // Drawing code
+     }
+     */
 
 }
-
 
 private extension SignUpView {
     func setup() {
@@ -203,25 +199,30 @@ private extension SignUpView {
 
         self.addSubview(signUpStackView)
         signUpStackView.addArrangedSubview(titleLabel)
-        [titleLabel,  firstNameLabel, firstNameField, firstNameErrorLabel, lastNameLabel, lastNameField, lastNameErrorLabel, birthDateLabel, birthDateField, passwordLabel, passwordField, passwordErrorLabel, confirmPasswordLabel, confirmPasswordField, confirmPasswordErrorLabel, signUpButton].forEach(signUpStackView.addArrangedSubview)
-        
+        [titleLabel, firstNameLabel, firstNameField,
+         firstNameErrorLabel,lastNameLabel, lastNameField,
+         lastNameErrorLabel, birthDateLabel, birthDateField,
+         passwordLabel, passwordField, passwordErrorLabel,
+         confirmPasswordLabel, confirmPasswordField,
+         confirmPasswordErrorLabel, signUpButton]
+            .forEach(signUpStackView.addArrangedSubview)
+
         NSLayoutConstraint.activate([
             signUpStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: 8),
             signUpStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -8),
             signUpStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 8),
-            signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -8),
+            signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -8)
         ])
     }
-    
-    
+
 }
 
 extension SignUpView: UITextFieldDelegate {
-    
+
     @objc func didTapSignIn(sender: UIButton) {
         action()
     }
-    
+
     func updateSignUpButtonState(isEnabled: Bool) {
         signUpButton.isEnabled = isEnabled
     }

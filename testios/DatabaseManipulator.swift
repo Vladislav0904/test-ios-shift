@@ -7,12 +7,10 @@
 
 import Foundation
 
-
-
 func getFirstName() -> String {
     return UserDefaults.standard.string(forKey: "firstName")!
 }
 
-func setFirstName(name: String){
+func setFirstName(name: String) {
     UserDefaults.standard.set(name, forKey: "firstName")
 }

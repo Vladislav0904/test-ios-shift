@@ -11,7 +11,7 @@ class SignUpCoordinator: Coordinator {
     var navigationController: UINavigationController
     var childCoordinators: [Coordinator] = []
     weak var parentCoordinator: AppCoordinator?
-    
+
     init(navigationController: UINavigationController) {
         self.navigationController = navigationController
     }

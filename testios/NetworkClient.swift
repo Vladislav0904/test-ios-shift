@@ -16,7 +16,7 @@ final class NetworkClient {
     }
 
     func fetch<T: Decodable>(url: URL, completion: @escaping (Result<T, Error>) -> Void) {
-        let task = session.dataTask(with: url) { data, response, error in
+        let task = session.dataTask(with: url) { data, _, error in
             if let error = error {
                 completion(.failure(error))
                 return
