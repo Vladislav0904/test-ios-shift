@@ -13,16 +13,11 @@ final class ProductsViewModel {
         productService.getProducts { [weak self] result in
             switch result {
             case .success(let products):
-                DispatchQueue.main.async {
-                    self?.products = products
-                    completion()
-                }
+                self?.products = products
             case .failure(let error):
                 print("Error fetching products: \(error)")
-                DispatchQueue.main.async {
-                    completion()
-                }
             }
+            completion()
         }
     }
 }

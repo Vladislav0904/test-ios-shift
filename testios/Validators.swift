@@ -6,7 +6,8 @@
 //
 
 import Foundation
-class Validator {
+
+enum Validator {
 
     static func isRussianLetters(_ text: String) -> Bool {
         let lettersCharacters = CharacterSet(charactersIn: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя")

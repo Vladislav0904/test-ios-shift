@@ -7,11 +7,12 @@
 
 import UIKit
 
-enum Constants {
-    static let defaultSpace: CGFloat = 8
-}
-
 final class ProductsView: UIView {
+    
+    enum Constants {
+        static let defaultSpace: CGFloat = 8
+    }
+    
     private lazy var helloButton: UIButton = {
         var config = UIButton.Configuration.filled()
         config.title = String(localized: "Greetings")
@@ -20,10 +21,10 @@ final class ProductsView: UIView {
         config.baseForegroundColor = .white
         config.baseBackgroundColor = .systemBlue
 
-        let btn = UIButton(configuration: config)
-        btn.translatesAutoresizingMaskIntoConstraints = false
-        btn.addTarget(self, action: #selector(didTapHello), for: .touchUpInside)
-        return btn
+        let button = UIButton(configuration: config)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.addTarget(self, action: #selector(didTapHello), for: .touchUpInside)
+        return button
     }()
 
     private lazy var productStackView: UIStackView = {
