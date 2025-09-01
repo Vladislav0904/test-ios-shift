@@ -6,6 +6,7 @@
 //
 
 import Foundation
+
 final class UserDefaultsUserStorage: UserStorage {
     private let firstNameKey = "firstName"
     func getCurrentUser() -> User? {

@@ -12,12 +12,15 @@ class ProductsCoordinator: Coordinator {
     var childCoordinators: [Coordinator] = []
     weak var parentCoordinator: AppCoordinator?
     private let userService: UserService
+
     init(navigationController: UINavigationController, userService: UserService) {
         self.navigationController = navigationController
         self.userService = userService
     }
+
     func start() {
-        let productsVC = ProductsViewController(userService: userService)
+        let viewModel = ProductsViewModel(userService: userService)
+        let productsVC = ProductsViewController(viewModel: viewModel)
         productsVC.coordinator = self
         navigationController.setViewControllers([productsVC], animated: false)
     }

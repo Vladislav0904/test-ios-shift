@@ -9,12 +9,11 @@ import UIKit
 
 final class ProductsViewController: UIViewController, ProductsScreen {
     weak var coordinator: ProductsCoordinator?
-    private let viewModel = ProductsViewModel()
-    private let userService: UserService
+    private let viewModel: ProductsViewModel
 
-    init(userService: UserService) {
-            self.userService = userService
-            super.init(nibName: nil, bundle: nil)
+    init(viewModel: ProductsViewModel) {
+        self.viewModel = viewModel
+        super.init(nibName: nil, bundle: nil)
     }
 
     required init?(coder: NSCoder) {
@@ -65,7 +64,7 @@ extension ProductsViewController: UITableViewDataSource {
 private extension ProductsViewController {
 
     func sayHello() {
-        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + userService.getCurrentUser()!.firstName)
+        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + viewModel.getFirstName())
     }
 
     private func showAlert(title: String, message: String) {
