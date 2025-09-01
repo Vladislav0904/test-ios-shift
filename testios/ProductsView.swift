@@ -62,7 +62,6 @@ private extension ProductsView {
     func setup() {
         backgroundColor = .systemBackground
         layer.cornerRadius = 10
-//        translatesAutoresizingMaskIntoConstraints = false
         addSubview(productStackView)
         productStackView.addArrangedSubview(helloButton)
         productStackView.addArrangedSubview(productsTableView)

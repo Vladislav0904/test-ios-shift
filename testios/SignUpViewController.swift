@@ -11,6 +11,7 @@ final class SignUpViewController: UIViewController, SignUpScreen {
 
     weak var coordinator: SignUpCoordinator?
     private let userService: UserService
+    private let viewModel = SignUpViewModel()
 
     init(userService: UserService) {
             self.userService = userService
@@ -35,6 +36,7 @@ final class SignUpViewController: UIViewController, SignUpScreen {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTextFieldDelegates()
+        updateUI()
     }
 
     private func setupTextFieldDelegates() {
@@ -44,55 +46,16 @@ final class SignUpViewController: UIViewController, SignUpScreen {
         signUpView.confirmPasswordField.delegate = self
     }
 
-    private func validateFields() {
-        let firstName = signUpView.firstNameField.text ?? ""
-        let lastName = signUpView.lastNameField.text ?? ""
-        let password = signUpView.passwordField.text ?? ""
-        let confirmPassword = signUpView.confirmPasswordField.text ?? ""
-
-        var isValid = true
-
-        if firstName.isEmpty {
-            isValid = false
-        } else if !Validator.isRussianLetters(firstName) {
-            signUpView.firstNameErrorLabel.text = String(localized: "First Name Error")
-            signUpView.firstNameErrorLabel.isHidden = false
-            isValid = false
-        } else {
-            signUpView.firstNameErrorLabel.isHidden = true
-        }
-
-        if lastName.isEmpty {
-            isValid = false
-        } else if !Validator.isRussianLetters(lastName) {
-            signUpView.lastNameErrorLabel.text = String(localized: "Last Name Error")
-            signUpView.lastNameErrorLabel.isHidden = false
-            isValid = false
-        } else {
-            signUpView.lastNameErrorLabel.isHidden = true
-        }
-
-        if password.isEmpty {
-            isValid = false
-        } else if !Validator.isValidPassword(password) {
-            signUpView.passwordErrorLabel.text = String(localized: "Password Error")
-            signUpView.passwordErrorLabel.isHidden = false
-            isValid = false
-        } else {
-            signUpView.passwordErrorLabel.isHidden = true
-        }
-
-        if confirmPassword.isEmpty {
-            isValid = false
-        } else if password != confirmPassword {
-            signUpView.confirmPasswordErrorLabel.text = String(localized: "Confirm Password Error")
-            signUpView.confirmPasswordErrorLabel.isHidden = false
-            isValid = false
-        } else {
-            signUpView.confirmPasswordErrorLabel.isHidden = true
-        }
-
-        signUpView.updateSignUpButtonState(isEnabled: isValid)
+    private func updateUI() {
+        signUpView.firstNameErrorLabel.text = viewModel.firstNameError ?? ""
+        signUpView.firstNameErrorLabel.isHidden = viewModel.firstNameError == nil
+        signUpView.lastNameErrorLabel.text = viewModel.lastNameError ?? ""
+        signUpView.lastNameErrorLabel.isHidden = viewModel.lastNameError == nil
+        signUpView.passwordErrorLabel.text = viewModel.passwordError ?? ""
+        signUpView.passwordErrorLabel.isHidden = viewModel.passwordError == nil
+        signUpView.confirmPasswordErrorLabel.text = viewModel.confirmPasswordError ?? ""
+        signUpView.confirmPasswordErrorLabel.isHidden = viewModel.confirmPasswordError == nil
+        signUpView.updateSignUpButtonState(isEnabled: viewModel.validateAll())
     }
 
 }
@@ -100,6 +63,10 @@ final class SignUpViewController: UIViewController, SignUpScreen {
 private extension SignUpViewController {
 
     func signUp() {
+        guard viewModel.validateAll() else {
+            updateUI()
+            return
+        }
         let user = User(firstName: signUpView.firstNameField.text!)
         userService.setOrUpdateCurrentUser(user)
         coordinator?.didFinishSignUp()
@@ -108,13 +75,28 @@ private extension SignUpViewController {
 
 extension SignUpViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange,
-                   replacementString string: String
-    ) -> Bool {
+                   replacementString string: String) -> Bool {
         let currentText = textField.text ?? ""
         guard let stringRange = Range(range, in: currentText) else { return false }
         let updatedText = currentText.replacingCharacters(in: stringRange, with: string)
-        textField.text = updatedText
-        validateFields()
-        return false
+        switch textField {
+        case signUpView.firstNameField:
+            viewModel.firstName = updatedText
+            _ = viewModel.validateFirstName()
+        case signUpView.lastNameField:
+            viewModel.lastName = updatedText
+            _ = viewModel.validateLastName()
+        case signUpView.passwordField:
+            viewModel.password = updatedText
+            _ = viewModel.validatePassword()
+            _ = viewModel.validateConfirmPassword()
+        case signUpView.confirmPasswordField:
+            viewModel.confirmPassword = updatedText
+            _ = viewModel.validateConfirmPassword()
+        default:
+            break
+        }
+        updateUI()
+        return true
     }
 }
