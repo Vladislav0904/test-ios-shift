@@ -11,17 +11,16 @@ class SignUpCoordinator: Coordinator {
     var navigationController: UINavigationController
     var childCoordinators: [Coordinator] = []
     weak var parentCoordinator: AppCoordinator?
-
-    init(navigationController: UINavigationController) {
+    private let userService: UserService
+    init(navigationController: UINavigationController, userService: UserService) {
         self.navigationController = navigationController
+        self.userService = userService
     }
-
     func start() {
-        let vc = SignUpViewController()
-        vc.coordinator = self
-        navigationController.setViewControllers([vc], animated: false)
+        let signUpVC = SignUpViewController(userService: userService)
+        signUpVC.coordinator = self
+        navigationController.setViewControllers([signUpVC], animated: false)
     }
-
     func didFinishSignUp() {
         parentCoordinator?.childDidFinish(self)
         parentCoordinator?.showProductsFlow()

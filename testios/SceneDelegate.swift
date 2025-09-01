@@ -17,7 +17,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = UIWindow(windowScene: windowScene)
 
         let navigationController = UINavigationController()
-        appCoordinator = AppCoordinator(navigationController: navigationController, window: self.window!)
+        let userStorage = UserDefaultsUserStorage()
+        let userService = UserService(storage: userStorage)
+        appCoordinator = AppCoordinator(navigationController: navigationController, window: self.window!, userService: userService)
         appCoordinator?.start()
     }
 }

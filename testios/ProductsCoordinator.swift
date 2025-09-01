@@ -11,14 +11,14 @@ class ProductsCoordinator: Coordinator {
     var navigationController: UINavigationController
     var childCoordinators: [Coordinator] = []
     weak var parentCoordinator: AppCoordinator?
-
-    init(navigationController: UINavigationController) {
+    private let userService: UserService
+    init(navigationController: UINavigationController, userService: UserService) {
         self.navigationController = navigationController
+        self.userService = userService
     }
-
     func start() {
-        let vc = ProductsViewController()
-        vc.coordinator = self
-        navigationController.setViewControllers([vc], animated: false)
+        let productsVC = ProductsViewController(userService: userService)
+        productsVC.coordinator = self
+        navigationController.setViewControllers([productsVC], animated: false)
     }
 }

@@ -8,9 +8,18 @@
 import UIKit
 
 final class ProductsViewController: UIViewController, ProductsScreen {
-
     weak var coordinator: ProductsCoordinator?
     private let viewModel = ProductsViewModel()
+    private let userService: UserService
+
+    init(userService: UserService) {
+            self.userService = userService
+            super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
 
     private lazy var productsView: ProductsView = {
         let view = ProductsView { [weak self] in
@@ -22,7 +31,7 @@ final class ProductsViewController: UIViewController, ProductsScreen {
     override func loadView() {
         self.view = productsView
     }
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         productsView.productsTableView.dataSource = self
@@ -56,7 +65,7 @@ extension ProductsViewController: UITableViewDataSource {
 private extension ProductsViewController {
 
     func sayHello() {
-        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + getFirstName())
+        showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + userService.getCurrentUser()!.firstName)
     }
 
     private func showAlert(title: String, message: String) {

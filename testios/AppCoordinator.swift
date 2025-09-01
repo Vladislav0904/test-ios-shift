@@ -11,17 +11,19 @@ class AppCoordinator: Coordinator {
     var navigationController: UINavigationController
     var childCoordinators: [Coordinator] = []
     var window: UIWindow
+    private let userService: UserService
 
-    init(navigationController: UINavigationController, window: UIWindow) {
+    init(navigationController: UINavigationController, window: UIWindow, userService: UserService) {
         self.navigationController = navigationController
         self.window = window
+        self.userService = userService
     }
 
     func start() {
         window.rootViewController = navigationController
         window.makeKeyAndVisible()
 
-        if UserDefaults.standard.string(forKey: "firstName") != nil {
+        if userService.getCurrentUser() != nil {
             showProductsFlow()
         } else {
             showSignUpFlow()
@@ -29,14 +31,14 @@ class AppCoordinator: Coordinator {
     }
 
     func showSignUpFlow() {
-        let signUpCoordinator = SignUpCoordinator(navigationController: navigationController)
+        let signUpCoordinator = SignUpCoordinator(navigationController: navigationController, userService: userService)
         signUpCoordinator.parentCoordinator = self
         childCoordinators.append(signUpCoordinator)
         signUpCoordinator.start()
     }
 
     func showProductsFlow() {
-        let productsCoordinator = ProductsCoordinator(navigationController: navigationController)
+        let productsCoordinator = ProductsCoordinator(navigationController: navigationController, userService: userService)
         productsCoordinator.parentCoordinator = self
         childCoordinators.append(productsCoordinator)
         productsCoordinator.start()

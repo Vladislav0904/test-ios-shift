@@ -12,7 +12,7 @@ final class SignUpView: UIView {
     enum Constants {
         static let defaultSpace: CGFloat = 8
     }
-    
+
     private lazy var signUpButton: UIButton = {
 
         var config = UIButton.Configuration.filled()
@@ -172,9 +172,9 @@ final class SignUpView: UIView {
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-    
+
     private var action: () -> Void
-    
+
     init(action: @escaping () -> Void) {
         self.action = action
         super.init(frame: .zero)
