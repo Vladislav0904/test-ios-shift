@@ -18,9 +18,12 @@ final class SignUpViewController: UIViewController, SignUpScreen {
         return view
     }()
 
+    override func loadView() {
+        self.view = signUpView
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        setup()
         setupTextFieldDelegates()
     }
 
@@ -85,16 +88,6 @@ final class SignUpViewController: UIViewController, SignUpScreen {
 }
 
 private extension SignUpViewController {
-
-    func setup() {
-        self.view.backgroundColor = .systemBackground
-        self.view.addSubview(signUpView)
-        NSLayoutConstraint.activate([
-            signUpView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
-            signUpView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
-            signUpView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
-    }
 
     func signUp() {
         setFirstName(name: signUpView.firstNameField.text!)

@@ -8,11 +8,9 @@
 import UIKit
 
 final class ProductsView: UIView {
-    
     enum Constants {
         static let defaultSpace: CGFloat = 8
     }
-    
     private lazy var helloButton: UIButton = {
         var config = UIButton.Configuration.filled()
         config.title = String(localized: "Greetings")
@@ -62,17 +60,18 @@ final class ProductsView: UIView {
 
 private extension ProductsView {
     func setup() {
-        self.layer.cornerRadius = 10
-        self.translatesAutoresizingMaskIntoConstraints = false
-        self.addSubview(productStackView)
+        backgroundColor = .systemBackground
+        layer.cornerRadius = 10
+//        translatesAutoresizingMaskIntoConstraints = false
+        addSubview(productStackView)
         productStackView.addArrangedSubview(helloButton)
         productStackView.addArrangedSubview(productsTableView)
 
         NSLayoutConstraint.activate([
-            productStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: Constants.defaultSpace),
-            productStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -Constants.defaultSpace),
             productStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: Constants.defaultSpace),
-            productStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -Constants.defaultSpace)
+            productStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -Constants.defaultSpace),
+            productStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: Constants.defaultSpace),
+            productStackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -Constants.defaultSpace)
         ])
     }
 }

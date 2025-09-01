@@ -19,9 +19,14 @@ final class ProductsViewController: UIViewController, ProductsScreen {
         return view
     }()
 
+    override func loadView() {
+        self.view = productsView
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        setup()
+        productsView.productsTableView.dataSource = self
+        fetchProducts()
     }
 
     private func fetchProducts() {
@@ -49,19 +54,6 @@ extension ProductsViewController: UITableViewDataSource {
 }
 
 private extension ProductsViewController {
-
-    func setup() {
-        view.backgroundColor = .systemBackground
-        view.addSubview(productsView)
-        NSLayoutConstraint.activate([
-            productsView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
-            productsView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
-            productsView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            productsView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -8)
-        ])
-        productsView.productsTableView.dataSource = self
-        fetchProducts()
-    }
 
     func sayHello() {
         showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + getFirstName())

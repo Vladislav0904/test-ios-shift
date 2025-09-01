@@ -9,6 +9,10 @@ import UIKit
 
 final class SignUpView: UIView {
 
+    enum Constants {
+        static let defaultSpace: CGFloat = 8
+    }
+    
     private lazy var signUpButton: UIButton = {
 
         var config = UIButton.Configuration.filled()
@@ -168,9 +172,9 @@ final class SignUpView: UIView {
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-
+    
     private var action: () -> Void
-
+    
     init(action: @escaping () -> Void) {
         self.action = action
         super.init(frame: .zero)
@@ -180,25 +184,13 @@ final class SignUpView: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-
-    /*
-     // Only override draw() if you perform custom drawing.
-     // An empty implementation adversely affects performance during animation.
-     override func draw(_ rect: CGRect) {
-     // Drawing code
-     }
-     */
-
 }
 
 private extension SignUpView {
     func setup() {
-        self.layer.cornerRadius = 10
-        self.backgroundColor = UIColor.lightGray.withAlphaComponent(0.2)
-        self.translatesAutoresizingMaskIntoConstraints = false
-
+        backgroundColor = .systemBackground
+        layer.cornerRadius = 10
         self.addSubview(signUpStackView)
-        signUpStackView.addArrangedSubview(titleLabel)
         [titleLabel, firstNameLabel, firstNameField,
          firstNameErrorLabel,lastNameLabel, lastNameField,
          lastNameErrorLabel, birthDateLabel, birthDateField,
@@ -206,15 +198,13 @@ private extension SignUpView {
          confirmPasswordLabel, confirmPasswordField,
          confirmPasswordErrorLabel, signUpButton]
             .forEach(signUpStackView.addArrangedSubview)
-
         NSLayoutConstraint.activate([
-            signUpStackView.topAnchor.constraint(equalTo: self.topAnchor, constant: 8),
-            signUpStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -8),
-            signUpStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 8),
-            signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -8)
+            signUpStackView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
+            signUpStackView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            signUpStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: Constants.defaultSpace),
+            signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -Constants.defaultSpace)
         ])
     }
-
 }
 
 extension SignUpView: UITextFieldDelegate {
