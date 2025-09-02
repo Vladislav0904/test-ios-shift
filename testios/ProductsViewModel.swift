@@ -6,13 +6,14 @@
 //
 
 import Foundation
+
 final class ProductsViewModel {
     private let productService = ProductService()
     private let userService: UserService
 
     init(userService: UserService) {
             self.userService = userService
-        }
+    }
 
     private(set) var products: [ProductResponse] = []
     func getProducts(completion: @escaping () -> Void) {
