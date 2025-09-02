@@ -7,8 +7,7 @@
 
 import UIKit
 
-final class SignUpView: UIView {
-
+final class SignUpView: UIView, UITextFieldDelegate {
     enum Constants {
         static let defaultSpace: CGFloat = 8
     }
@@ -178,15 +177,14 @@ final class SignUpView: UIView {
     init(action: @escaping () -> Void) {
         self.action = action
         super.init(frame: .zero)
+
         setup()
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-}
 
-private extension SignUpView {
     func setup() {
         backgroundColor = .systemBackground
         layer.cornerRadius = 10
@@ -205,9 +203,6 @@ private extension SignUpView {
             signUpStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -Constants.defaultSpace)
         ])
     }
-}
-
-extension SignUpView: UITextFieldDelegate {
 
     @objc func didTapSignIn(sender: UIButton) {
         action()

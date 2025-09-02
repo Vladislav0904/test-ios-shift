@@ -6,7 +6,6 @@
 //
 
 final class SignUpViewModel {
-
     var firstName: String = ""
     var lastName: String = ""
     var password: String = ""

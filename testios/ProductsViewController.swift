@@ -7,7 +7,7 @@
 
 import UIKit
 
-final class ProductsViewController: UIViewController, ProductsScreen {
+final class ProductsViewController: UIViewController, ProductsScreen, UITableViewDataSource {
     weak var coordinator: ProductsCoordinator?
     private let viewModel: ProductsViewModel
 
@@ -33,6 +33,7 @@ final class ProductsViewController: UIViewController, ProductsScreen {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
         productsView.productsTableView.dataSource = self
         fetchProducts()
     }
@@ -44,9 +45,6 @@ final class ProductsViewController: UIViewController, ProductsScreen {
             }
         }
     }
-}
-
-extension ProductsViewController: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         viewModel.products.count
@@ -59,9 +57,6 @@ extension ProductsViewController: UITableViewDataSource {
         cell.textLabel?.numberOfLines = 0
         return cell
     }
-}
-
-private extension ProductsViewController {
 
     func sayHello() {
         showAlert(title: String(localized: "Greetings"), message: String(localized: "Hello Message") + viewModel.getFirstName())
@@ -72,5 +67,4 @@ private extension ProductsViewController {
         alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
         self.present(alert, animated: true)
     }
-
 }

@@ -7,8 +7,7 @@
 
 import UIKit
 
-final class SignUpViewController: UIViewController, SignUpScreen {
-
+final class SignUpViewController: UIViewController, SignUpScreen, UITextFieldDelegate {
     weak var coordinator: SignUpCoordinator?
     private let userService: UserService
     private let viewModel = SignUpViewModel()
@@ -35,6 +34,7 @@ final class SignUpViewController: UIViewController, SignUpScreen {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
         setupTextFieldDelegates()
         updateUI()
     }
@@ -58,22 +58,20 @@ final class SignUpViewController: UIViewController, SignUpScreen {
         signUpView.updateSignUpButtonState(isEnabled: viewModel.validateAll())
     }
 
-}
-
-private extension SignUpViewController {
-
     func signUp() {
         guard viewModel.validateAll() else {
             updateUI()
             return
         }
-        let user = User(firstName: signUpView.firstNameField.text!)
+        guard let
+                firstName = signUpView.firstNameField.text, !firstName.isEmpty else {
+            updateUI()
+            return
+        }
+        let user = User(firstName: firstName)
         userService.setOrUpdateCurrentUser(user)
         coordinator?.didFinishSignUp()
     }
-}
-
-extension SignUpViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange,
                    replacementString string: String) -> Bool {
         let currentText = textField.text ?? ""

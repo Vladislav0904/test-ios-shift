@@ -34,10 +34,10 @@ final class ProductsView: UIView {
     }()
 
     public lazy var productsTableView: UITableView = {
-        let vw = UITableView()
-        vw.translatesAutoresizingMaskIntoConstraints = false
-        vw.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
-        return vw
+        let view = UITableView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        return view
     }()
 
     typealias ButtonClickAction = () -> Void
@@ -46,6 +46,7 @@ final class ProductsView: UIView {
     init(action: @escaping ButtonClickAction) {
         self.action = action
         super.init(frame: .zero)
+
         setup()
     }
 
@@ -56,9 +57,7 @@ final class ProductsView: UIView {
     @objc func didTapHello(sender: UIButton) {
         action()
     }
-}
 
-private extension ProductsView {
     func setup() {
         backgroundColor = .systemBackground
         layer.cornerRadius = 10

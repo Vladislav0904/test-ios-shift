@@ -28,7 +28,7 @@ final class FieldValidator {
 struct NotEmptyRule: ValidationRule {
     let errorMessage = String(localized: "Empty Field Error")
     func validate(_ value: String) -> Bool {
-        return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }
 struct RussianLettersRule: ValidationRule {
@@ -41,13 +41,13 @@ struct RussianLettersRule: ValidationRule {
 struct PasswordRule: ValidationRule {
     let errorMessage = String(localized: "Password Error")
     func validate(_ value: String) -> Bool {
-        return value.count >= 8
+        value.count >= 8
     }
 }
 struct ConfirmPasswordRule: ValidationRule {
     let errorMessage = String(localized: "Confirm Password Error")
     let passwordToMatch: String
     func validate(_ value: String) -> Bool {
-        return value == passwordToMatch
+        value == passwordToMatch
     }
 }
