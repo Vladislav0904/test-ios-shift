@@ -192,7 +192,7 @@ private extension SignUpView {
         layer.cornerRadius = 10
         self.addSubview(signUpStackView)
         [titleLabel, firstNameLabel, firstNameField,
-         firstNameErrorLabel,lastNameLabel, lastNameField,
+         firstNameErrorLabel, lastNameLabel, lastNameField,
          lastNameErrorLabel, birthDateLabel, birthDateField,
          passwordLabel, passwordField, passwordErrorLabel,
          confirmPasswordLabel, confirmPasswordField,

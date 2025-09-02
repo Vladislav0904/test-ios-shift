@@ -6,7 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		86456E5D2E66EE6200E6B09F /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = 86456E432E66EE6200E6B09F /* .swiftlint.yml */; };
+		86456E5E2E66EE6200E6B09F /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 86456E422E66EE6200E6B09F /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		86456E422E66EE6200E6B09F /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		86456E432E66EE6200E6B09F /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
 		86B45D972E4242F10022DF06 /* testios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = testios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -47,6 +54,8 @@
 			children = (
 				86B45D992E4242F10022DF06 /* testios */,
 				86B45D982E4242F10022DF06 /* Products */,
+				86456E422E66EE6200E6B09F /* .gitignore */,
+				86456E432E66EE6200E6B09F /* .swiftlint.yml */,
 			);
 			sourceTree = "<group>";
 		};
@@ -127,6 +136,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				86456E5D2E66EE6200E6B09F /* .swiftlint.yml in Resources */,
+				86456E5E2E66EE6200E6B09F /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
