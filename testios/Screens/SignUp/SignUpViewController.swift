@@ -60,13 +60,12 @@ final class SignUpViewController: UIViewController, SignUpScreen, UITextFieldDel
 
     func signUp() {
         guard viewModel.validateAll() else {
-            updateUI()
-            return
+            return updateUI()
         }
-        guard let
-                firstName = signUpView.firstNameField.text, !firstName.isEmpty else {
-            updateUI()
-            return
+        guard
+            let firstName = signUpView.firstNameField.text, !firstName.isEmpty
+        else {
+            return updateUI()
         }
         let user = User(firstName: firstName)
         userService.setOrUpdateCurrentUser(user)

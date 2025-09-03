@@ -1,5 +1,5 @@
 //
-//  Model.swift
+//  ProductResponse.swift
 //  testios
 //
 //  Created by Vladislav on 09.08.2025.
